@@ -12,7 +12,6 @@ let savedFloatingOpacity = 1.0;
 
 let currentOS = (process.platform === 'darwin') ? 'macos' : 'windows';
 
-// 動態取得目前程式所在的資料夾 (支援打包成 .exe 後的相對路徑)
 const WIN_ROOT_DIR = app.isPackaged ? path.dirname(process.execPath) : __dirname;
 const MAC_ROOT_DIR = path.join(os.homedir(), 'Documents', 'CountdownTimer_Assets');
 
@@ -24,22 +23,21 @@ function ensureAssetDirs() {
   const rootDir = getActiveRootDir();
   const pngDir = path.join(rootDir, 'png_type');
   const soundDir = path.join(rootDir, 'sound_type');
-
-  // 取得打包時 extraFiles 被放置的原始位置 (在 Mac .app 內部或 Win 的 .exe 旁邊)
-  const bundledDir = app.isPackaged ? path.dirname(process.execPath) : __dirname;
+  const internalAppPath = app.getAppPath();
 
   [
-    { target: pngDir, source: path.join(bundledDir, 'png_type') },
-    { target: soundDir, source: path.join(bundledDir, 'sound_type') }
+    { target: pngDir, source: path.join(internalAppPath, 'png_type') },
+    { target: soundDir, source: path.join(internalAppPath, 'sound_type') }
   ].forEach(({ target, source }) => {
-    if (!fs.existsSync(target)) {
+    const isTargetEmpty = !fs.existsSync(target) || fs.readdirSync(target).length === 0;
+    
+    if (isTargetEmpty) {
       try { 
-        // 1. 先在目標位置建立資料夾
-        fs.mkdirSync(target, { recursive: true });
-        
-        // 2. 如果是 Mac，且內部打包來源有檔案，就把它們複製到 Documents 裡給使用者
-        if (currentOS === 'macos' && app.isPackaged && fs.existsSync(source)) {
-          fs.cpSync(source, target, { recursive: true });
+        if (!fs.existsSync(target)) {
+          fs.mkdirSync(target, { recursive: true });
+        }
+        if (fs.existsSync(source)) {
+          fs.cpSync(source, target, { recursive: true, force: true });
         }
       } catch (e) {
         console.error("複製預設資源失敗:", e);
@@ -48,7 +46,6 @@ function ensureAssetDirs() {
   });
 }
 
-// 只讀取第一層資料夾的檔案，忽略所有子資料夾（例如 Other）
 function getFilesInDir(dir, validExts) {
   let results = [];
   if (!fs.existsSync(dir)) return results;
@@ -67,9 +64,9 @@ function getFilesInDir(dir, validExts) {
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 960,   // 👈 放大預設寬度，確保工具列按鈕一排塞下不換行
+    width: 960,
     height: 560,
-    minWidth: 850, // 👈 拉大最小寬度限制
+    minWidth: 850,
     minHeight: 250,
     frame: false,
     transparent: true,
@@ -90,6 +87,20 @@ app.whenReady().then(() => {
   ensureAssetDirs();
   createWindow();
 
+  // 讓懸浮窗完美貼合內容大小，並設定僅限有實體內容的區域可點擊（其餘空白處自動穿透點到背後）
+  ipcMain.on('adjust-hud-size', (event, width, height, rects) => {
+    if (win && currentMode === 'floating') {
+      const targetW = Math.max(90, width + 16);
+      const targetH = Math.max(50, height + 16);
+      win.setSize(targetW, targetH);
+
+      // 如果作業系統支援 setShape，則套用精準的點擊範圍（僅圖示與按鈕可點，其餘透明處穿透）
+      if (rects && Array.isArray(rects) && typeof win.setShape === 'function') {
+        win.setShape(rects);
+      }
+    }
+  });
+
   ipcMain.on('switch-os', (event, selectedOS) => {
     currentOS = selectedOS;
     ensureAssetDirs();
@@ -97,7 +108,6 @@ app.whenReady().then(() => {
   });
 
   ipcMain.handle('get-current-os', () => currentOS);
-
   ipcMain.handle('get-root-dir', () => getActiveRootDir());
 
   ipcMain.on('toggle-always-on-top', (event, flag) => {
@@ -135,8 +145,8 @@ app.whenReady().then(() => {
         lastFloatingSize = win.getSize();
       }
       currentMode = targetView;
+      if (typeof win.setShape === 'function') win.setShape([]); // 清除形狀限制
       win.setResizable(true);
-      win.setIgnoreMouseEvents(false);
       win.setOpacity(1.0);
       win.setMinimumSize(420, 480);
       win.setSize(targetView === 'hud-config' ? 440 : 960, targetView === 'hud-config' ? 760 : 560);
@@ -147,8 +157,8 @@ app.whenReady().then(() => {
         lastFloatingSize = win.getSize();
       }
       currentMode = 'edit';
+      if (typeof win.setShape === 'function') win.setShape([]);
       win.setResizable(true);
-      win.setIgnoreMouseEvents(false);
       win.setOpacity(1.0);
       win.setMinimumSize(680, 520);
       win.setSize(850, 740);
@@ -156,7 +166,6 @@ app.whenReady().then(() => {
     } else if (targetView === 'floating') {
       currentMode = 'floating';
       win.setResizable(false);
-      win.setIgnoreMouseEvents(false);
       win.setOpacity(savedFloatingOpacity);
       win.setSize(lastFloatingSize[0], lastFloatingSize[1]);
       win.setPosition(lastFloatingPos[0], lastFloatingPos[1]);

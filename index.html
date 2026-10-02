@@ -7,83 +7,89 @@
     * { box-sizing: border-box; user-select: none; margin: 0; padding: 0; }
     
     body {
-      color: #e2e8f0;
+      color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
       overflow: hidden;
       height: 100vh;
       border-radius: 8px;
       padding: 4px;
+      background: transparent !important;
     }
     
     .draggable { -webkit-app-region: drag; }
     .non-draggable { -webkit-app-region: no-drag; }
 
     .btn {
-      background: #334155;
-      border: 1px solid #475569;
-      color: white;
-      padding: 5px 12px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 6px 14px;
       font-size: 12px;
-      border-radius: 4px;
+      border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      -webkit-app-region: no-drag;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .btn:hover { background: #475569; }
-    .btn-blue { background: #2563eb; border-color: #3b82f6; }
-    .btn-green { background: #15803d; border-color: #22c55e; color: #bbf7d0; font-weight: bold; }
-    .btn-green.off { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
-    .btn-red { background: #dc2626; border-color: #ef4444; }
-    .btn-purple { background: #6366f1; border-color: #818cf8; }
-    .btn-coral { background: #d97706; border-color: #f59e0b; }
-    .btn-sub { background: #38425d; border: 1px solid #4f5d82; }
+    .btn:hover { background: #334155; color: #ffffff; border-color: #475569; transform: translateY(-1px); }
+    .btn-blue { background: #2563eb; border-color: #3b82f6; color: white; }
+    .btn-blue:hover { background: #1d4ed8; }
+    .btn-green { background: #065f46; border-color: #059669; color: #a7f3d0; font-weight: 600; }
+    .btn-green.off { background: #7f1d1d; border-color: #dc2626; color: #fecaca; }
+    .btn-purple { background: #4f46e5; border-color: #6366f1; color: white; }
+    .btn-sub { background: #1e293b; border: 1px solid #334155; color: #94a3b8; }
 
     .os-switch-box {
       display: inline-flex;
-      background: #0f172a;
+      background: #0b0f19;
       border: 1px solid #334155;
-      border-radius: 4px;
+      border-radius: 6px;
       overflow: hidden;
       white-space: nowrap;
+      -webkit-app-region: no-drag;
+      padding: 2px;
     }
     .os-btn {
-      padding: 3px 8px;
+      padding: 4px 10px;
       font-size: 11px;
       cursor: pointer;
-      color: #94a3b8;
+      color: #64748b;
       background: transparent;
       border: none;
-      white-space: nowrap;
+      border-radius: 4px;
     }
-    .os-btn.active {
-      background: #2563eb;
-      color: #ffffff;
-      font-weight: bold;
-    }
+    .os-btn.active { background: #2563eb; color: #ffffff; font-weight: 600; }
 
     input[type="text"], input[type="number"], select {
-      background: #0f172a;
+      -webkit-app-region: no-drag;
+      -webkit-user-select: auto;
+      user-select: text;
+      background: #0b0f19;
       border: 1px solid #334155;
       color: #f8fafc;
-      padding: 5px 10px;
-      border-radius: 4px;
+      padding: 6px 12px;
+      border-radius: 6px;
       font-size: 13px;
-      user-select: text;
+      outline: none;
     }
 
     input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #151a27;
-      padding: 8px 14px;
+      background: #0b0f19;
+      padding: 10px 16px;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      border-bottom: 1px solid #1e293b;
       white-space: nowrap;
     }
 
@@ -91,304 +97,104 @@
       display: flex;
       flex-direction: column;
       height: 100%;
-      background: #1e2538;
-      border: 1px solid #334155;
-      border-radius: 6px;
-      position: relative; /* 👈 用於右下角作者註記的絕對定位基準 */
-    }
-    .main-center-title {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 12px;
-      color: #94a3b8;
-      pointer-events: none;
-    }
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      background: #252d42;
-      padding: 8px 14px;
-      border-bottom: 1px solid #334155;
-      align-items: center;
-      flex-wrap: nowrap;
-      white-space: nowrap;
-    }
-    .main-table { flex: 1; padding: 10px 16px; overflow-y: auto; padding-bottom: 24px; }
-    .table-header {
-      display: grid;
-      grid-template-columns: 200px 120px 1fr 120px;
-      font-weight: bold;
-      color: #94a3b8;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #334155;
-      font-size: 13px;
-    }
-    .table-row {
-      display: grid;
-      grid-template-columns: 200px 120px 1fr 120px;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      font-size: 14px;
-    }
-    .val-display { font-size: 26px; font-weight: bold; color: #60a5fa; transition: color 0.2s; }
-    .val-display.active { color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.5); }
-
-    /* 👈 主畫面右下角作者註記樣式 */
-    .author-watermark {
-      position: absolute;
-      right: 12px;
-      bottom: 6px;
-      font-size: 11px;
-      color: #64748b;
-      pointer-events: none;
-      letter-spacing: 0.5px;
-    }
-
-    #view-profiles {
-      display: none;
-      flex-direction: column;
-      height: 100%;
-      background: #181f30;
-      border: 1px solid #334155;
-      border-radius: 6px;
-    }
-    .profile-body {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 14px;
-      padding: 14px;
-      overflow: hidden;
-    }
-    .profile-left { display: flex; flex-direction: column; gap: 6px; }
-    .profile-slots-box {
-      flex: 1;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 4px;
-      overflow-y: auto;
-    }
-    .slot-item {
-      padding: 7px 10px;
-      font-size: 12px;
-      border-bottom: 1px solid #1e293b;
-      cursor: pointer;
-    }
-    .slot-item.selected { background: #2563eb; color: white; font-weight: bold; }
-    .slot-item.active-profile { color: #60a5fa; }
-    .profile-right {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
       background: #131826;
-      border: 1px solid #2d3748;
-      padding: 14px 16px;
-      border-radius: 4px;
-      overflow-y: auto;
-      font-size: 12px;
-    }
-    .profile-content-preview {
-      flex: 1;
-      min-height: 120px;
-      background: #0b0f19;
       border: 1px solid #1e293b;
-      border-radius: 4px;
-      padding: 10px;
-      font-size: 12px;
-      color: #94a3b8;
-      overflow-y: auto;
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
     }
-    .sys-keys-box {
-      border-top: 1px solid #2d3748;
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .sys-key-line { display: flex; align-items: center; justify-content: space-between; }
-    .key-btn-record {
-      background: #1e293b;
-      border: 1px solid #475569;
-      color: #60a5fa;
-      font-weight: bold;
-      padding: 4px 14px;
-      border-radius: 4px;
-      cursor: pointer;
-      min-width: 70px;
-      text-align: center;
-    }
-    .key-btn-record:hover { background: #2563eb; color: white; }
+    .main-center-title { font-size: 13px; color: #94a3b8; font-weight: 500; background: #1e293b; padding: 3px 10px; border-radius: 20px; border: 1px solid #334155; }
+    .toolbar { display: flex; gap: 10px; background: #181f30; padding: 12px 16px; border-bottom: 1px solid #1e293b; align-items: center; flex-wrap: nowrap; white-space: nowrap; }
+    .main-table { flex: 1; padding: 14px 18px; overflow-y: auto; }
+    .table-header { display: grid; grid-template-columns: 220px 130px 1fr 130px; font-weight: 600; color: #64748b; padding-bottom: 10px; border-bottom: 1px solid #1e293b; font-size: 12px; }
+    .table-row { display: grid; grid-template-columns: 220px 130px 1fr 130px; align-items: center; padding: 12px 14px; margin-top: 6px; background: #131826; border: 1px solid rgba(255,255,255,0.03); border-radius: 6px; font-size: 14px; }
+    .val-display { font-size: 22px; font-weight: 700; color: #38bdf8; font-family: monospace; }
+    .val-display.active { color: #0ea5e9; text-shadow: 0 0 10px rgba(14, 165, 233, 0.4); }
 
-    #view-edit {
+    .author-watermark { position: absolute; right: 14px; bottom: 8px; font-size: 10px; color: #475569; pointer-events: none; }
+
+    #view-profiles, #view-edit, #view-hud-config {
       display: none;
       flex-direction: column;
       height: 100%;
-      background: #181f30;
-      border: 1px solid #334155;
-      border-radius: 6px;
-    }
-    .edit-body {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 12px;
-      padding: 10px 14px;
-      overflow: hidden;
-    }
-    .edit-left { display: flex; flex-direction: column; gap: 6px; }
-    .edit-list-box {
-      flex: 1;
-      background: #0f172a;
-      border: 1px solid #334155;
-      overflow-y: auto;
-      border-radius: 4px;
-    }
-    .edit-item {
-      padding: 7px 10px;
-      font-size: 12px;
-      border-bottom: 1px solid #1e293b;
-      cursor: pointer;
-    }
-    .edit-item.active { background: #4f46e5; color: white; font-weight: bold; }
-    .edit-right {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
       background: #131826;
-      border: 1px solid #2d3748;
-      padding: 12px 16px;
-      border-radius: 4px;
-      overflow-y: auto;
-      font-size: 12px;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
     }
-    .section-title {
-      font-size: 12px;
-      font-weight: bold;
-      color: #93c5fd;
-      border-bottom: 1px solid #2d3748;
-      padding-bottom: 4px;
-      margin-top: 6px;
-    }
-    .f-row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 8px; }
-    .radios { display: flex; gap: 14px; align-items: center; }
-    .round2-container { display: none; }
+    .profile-body, .edit-body, .hud-cfg-body { -webkit-app-region: no-drag; }
 
-    #view-hud-config {
-      display: none;
-      flex-direction: column;
-      height: 100%;
-      background: #181e2e;
-      border: 1px solid #334155;
-      border-radius: 6px;
-    }
-    .hud-cfg-body {
-      flex: 1;
-      padding: 16px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 13px;
-    }
-    .cfg-input-row { display: flex; align-items: center; justify-content: space-between; }
-    .cfg-input-row input[type="number"] { width: 140px; text-align: left; }
-    .cfg-check-row { display: flex; align-items: center; justify-content: space-between; padding: 2px 0; }
-    .cfg-check-row input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
-    .cfg-color-row { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; }
-    .color-block-wrap { display: flex; align-items: center; gap: 8px; }
-    .color-picker-box {
-      width: 44px;
-      height: 24px;
-      border: 1px solid #475569;
-      border-radius: 3px;
-      cursor: pointer;
-      padding: 0;
-      background: none;
-    }
-    .color-code-text { width: 85px; font-family: monospace; }
-    .cfg-divider { border-bottom: 1px solid #28334e; margin: 4px 0; }
-
+    /* 懸浮窗模式 */
     #view-floating {
       display: none;
       flex-direction: column;
       background: transparent !important;
       border: none !important;
       border-radius: 0;
-      padding: 0;
-      width: fit-content;
-      min-width: 80px;
+      padding: 4px;
+      width: max-content;
+      height: max-content;
       box-shadow: none !important;
+      -webkit-app-region: drag;
     }
     .hud-control-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 4px;
+      -webkit-app-region: no-drag;
     }
     .hud-btn-gear {
       cursor: pointer;
-      font-size: 16px;
+      font-size: 15px;
       color: #cbd5e1;
-      line-height: 1;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-      transition: all 0.15s ease;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
       -webkit-app-region: no-drag;
+      transition: all 0.15s;
     }
-    .hud-btn-gear:hover {
-      color: #60a5fa;
-      background: rgba(30, 41, 59, 0.9);
-      border-color: rgba(96, 165, 250, 0.7);
-      transform: rotate(30deg);
-    }
+    .hud-btn-gear:hover { color: #60a5fa; background: rgba(30, 41, 59, 0.95); transform: rotate(30deg); }
     .hud-status-tag {
-      background: #14532d;
+      background: rgba(20, 83, 45, 0.85);
       border: 1px solid #16a34a;
       color: #4ade80;
-      font-size: 11px;
+      font-size: 10px;
       padding: 1px 6px;
       border-radius: 3px;
       cursor: pointer;
       font-weight: 500;
       -webkit-app-region: no-drag;
     }
-    .hud-status-tag.disabled {
-      background: #7f1d1d;
-      border-color: #ef4444;
-      color: #f87171;
-    }
+    .hud-status-tag.disabled { background: rgba(127, 29, 29, 0.85); border-color: #ef4444; color: #f87171; }
+    
     .hud-cards-row {
       display: flex;
       align-items: flex-end;
+      width: max-content;
+      -webkit-app-region: drag;
     }
     .hud-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
+      -webkit-app-region: drag;
     }
     .hud-card-time {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       letter-spacing: 0.5px;
-      padding: 1px 4px;
+      padding: 1px 3px;
       border-radius: 2px;
       -webkit-app-region: no-drag;
-      transition: color 0.2s;
     }
-    
-    .hud-card-time.active { text-shadow: 0 0 6px rgba(56, 189, 248, 0.8); }
-
     .hud-img-box {
       background: #0b0f19;
       border: 1px solid #1e293b;
@@ -400,95 +206,85 @@
       overflow: hidden;
       cursor: move;
       -webkit-app-region: drag;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
-    .hud-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-      transition: filter 0.2s ease;
+    .hud-img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: contain; 
+      pointer-events: none; 
+      -webkit-app-region: drag; 
     }
-    .hud-cooldown-mask {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 0%;
-      background: rgba(0, 0, 0, 0.6);
-      pointer-events: none;
-      transition: height 0.1s linear;
+    .hud-cooldown-mask { 
+      position: absolute; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 0%; 
+      background: rgba(0, 0, 0, 0.65); 
+      pointer-events: none; 
+      -webkit-app-region: drag; 
     }
-    .hud-card-name {
-      font-size: 11px;
-      padding: 1px 4px;
-      border-radius: 2px;
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      -webkit-app-region: no-drag;
+    .hud-card-name { 
+      font-size: 10px; 
+      padding: 1px 3px; 
+      border-radius: 2px; 
+      margin-top: 2px; 
+      white-space: nowrap; 
+      overflow: hidden; 
+      text-overflow: ellipsis; 
+      -webkit-app-region: no-drag; 
     }
-
-    .resize-handle {
-      position: absolute;
-      right: 4px;
-      bottom: 4px;
-      width: 12px;
-      height: 12px;
-      cursor: nwse-resize;
-      -webkit-app-region: no-drag;
-      pointer-events: none;
-      z-index: 9999;
-      border-right: 2px solid rgba(148, 163, 184, 0.5);
-      border-bottom: 2px solid rgba(148, 163, 184, 0.5);
-    }
+    .resize-handle { display: none; }
 
     .img-grayscale { filter: grayscale(100%); }
     .img-color { filter: grayscale(0%); }
-
-    @keyframes flash-to-gray {
-      0%, 100% { filter: grayscale(0%); }
-      50% { filter: grayscale(100%); }
-    }
-
-    @keyframes flash-to-color {
-      0%, 100% { filter: grayscale(100%); }
-      50% { filter: grayscale(0%); }
-    }
-
+    @keyframes flash-to-gray { 0%, 100% { filter: grayscale(0%); } 50% { filter: grayscale(100%); } }
+    @keyframes flash-to-color { 0%, 100% { filter: grayscale(100%); } 50% { filter: grayscale(0%); } }
     .img-blink-to-gray { animation: flash-to-gray 0.5s infinite !important; }
     .img-blink-to-color { animation: flash-to-color 0.5s infinite !important; }
 
-    @keyframes blink-yellow {
-      0%, 100% { opacity: 1; color: #facc15; text-shadow: 0 0 8px rgba(250, 204, 21, 0.8); }
-      50% { opacity: 0.3; color: #ca8a04; text-shadow: none; }
-    }
-
-    @keyframes blink-red {
-      0%, 100% { opacity: 1; color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.9); }
-      50% { opacity: 0.2; color: #991b1b; text-shadow: none; }
-    }
-
+    @keyframes blink-yellow { 0%, 100% { opacity: 1; color: #facc15; } 50% { opacity: 0.3; color: #ca8a04; } }
+    @keyframes blink-red { 0%, 100% { opacity: 1; color: #ef4444; } 50% { opacity: 0.2; color: #991b1b; } }
     .timer-blink-yellow { animation: blink-yellow 1s infinite ease-in-out !important; }
     .timer-blink-red { animation: blink-red 0.4s infinite ease-in-out !important; }
 
-    .img-preview-popover {
-      position: absolute;
-      background: #0f172a;
-      border: 1px solid #475569;
-      border-radius: 6px;
-      padding: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
-      z-index: 10000;
-      display: none;
-      top: 34px;
-      left: 120px;
-    }
-    .img-preview-popover img {
-      max-width: 120px;
-      max-height: 120px;
-      object-fit: contain;
-    }
+    .img-preview-popover { position: absolute; background: #0b0f19; border: 1px solid #334155; border-radius: 6px; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.7); z-index: 10000; display: none; top: 34px; left: 120px; }
+    .img-preview-popover img { max-width: 120px; max-height: 120px; object-fit: contain; }
+
+    /* 其他頁面保留 */
+    .profile-body { flex: 1; display: grid; grid-template-columns: 240px 1fr; gap: 14px; padding: 14px; overflow: hidden; }
+    .profile-left { display: flex; flex-direction: column; gap: 6px; }
+    .profile-slots-box { flex: 1; background: #0b0f19; border: 1px solid #1e293b; border-radius: 6px; overflow-y: auto; }
+    .slot-item { padding: 9px 12px; font-size: 12px; border-bottom: 1px solid #161e31; cursor: pointer; }
+    .slot-item.selected { background: #2563eb; color: white; font-weight: 600; }
+    .slot-item.active-profile { color: #60a5fa; }
+    .profile-right { display: flex; flex-direction: column; gap: 12px; background: #0b0f19; border: 1px solid #1e293b; padding: 16px; border-radius: 6px; overflow-y: auto; font-size: 12px; }
+    .profile-content-preview { flex: 1; min-height: 120px; background: #131826; border: 1px solid #1e293b; border-radius: 6px; padding: 12px; font-size: 12px; color: #94a3b8; overflow-y: auto; }
+    .sys-keys-box { border-top: 1px solid #1e293b; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .sys-key-line { display: flex; align-items: center; justify-content: space-between; }
+    .key-btn-record { background: #131826; border: 1px solid #334155; color: #60a5fa; font-weight: 600; padding: 5px 14px; border-radius: 4px; cursor: pointer; min-width: 70px; text-align: center; }
+
+    .edit-body { flex: 1; display: grid; grid-template-columns: 210px 1fr; gap: 14px; padding: 14px; overflow: hidden; }
+    .edit-left { display: flex; flex-direction: column; gap: 6px; }
+    .edit-list-box { flex: 1; background: #0b0f19; border: 1px solid #1e293b; overflow-y: auto; border-radius: 6px; }
+    .edit-item { padding: 9px 12px; font-size: 12px; border-bottom: 1px solid #161e31; cursor: pointer; }
+    .edit-item.active { background: #4f46e5; color: white; font-weight: 600; }
+    .edit-right { display: flex; flex-direction: column; gap: 10px; background: #0b0f19; border: 1px solid #1e293b; padding: 16px; border-radius: 6px; overflow-y: auto; font-size: 12px; }
+    .section-title { font-size: 12px; font-weight: 600; color: #93c5fd; border-bottom: 1px solid #1e293b; padding-bottom: 6px; margin-top: 8px; }
+    .f-row { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 10px; }
+    .radios { display: flex; gap: 16px; align-items: center; }
+    .round2-container { display: none; }
+
+    .hud-cfg-body { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-size: 13px; background: #0b0f19; border: 1px solid #1e293b; margin: 14px; border-radius: 6px; }
+    .cfg-input-row { display: flex; align-items: center; justify-content: space-between; }
+    .cfg-input-row input[type="number"] { width: 140px; text-align: left; }
+    .cfg-check-row { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; }
+    .cfg-color-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+    .color-block-wrap { display: flex; align-items: center; gap: 8px; }
+    .color-picker-box { width: 44px; height: 26px; border: 1px solid #334155; border-radius: 4px; cursor: pointer; padding: 0; background: none; }
+    .color-code-text { width: 90px; font-family: monospace; }
+    .cfg-divider { border-bottom: 1px solid #1e293b; margin: 6px 0; }
   </style>
 </head>
 <body>
@@ -496,15 +292,17 @@
   <!-- 1. 主視窗 (首頁) -->
   <div id="view-main">
     <div class="top-bar draggable" style="position:relative;">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <span style="font-size:12px; font-weight:bold; color:#94a3b8;">倒數計時器_plus</span>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:12px; font-weight:700; color:#cbd5e1; letter-spacing:0.5px;">倒數計時器_plus</span>
         <div class="os-switch-box non-draggable">
           <button class="os-btn active" id="btnOsWin">Windows</button>
           <button class="os-btn" id="btnOsMac">macOS</button>
         </div>
       </div>
-      <span class="main-center-title" id="curProfileMainTitle">設定檔：困拉計時5（全部）</span>
-      <span id="mainStatusBadge" style="font-size:11px; color:#4ade80; font-weight:bold;">● 啟用中</span>
+      <span class="main-center-title" id="curProfileMainTitle">設定檔：樹王</span>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span id="mainStatusBadge" style="font-size:11px; color:#4ade80; font-weight:600;">● 啟用中</span>
+      </div>
     </div>
 
     <div class="toolbar non-draggable">
@@ -514,9 +312,9 @@
       <button class="btn btn-purple" id="btnOpenEdit">⚙ 編輯計時</button>
       <button class="btn btn-sub" id="btnOpenHudConfig">🖥 懸浮窗設定</button>
       
-      <div style="display:flex; align-items:center; gap:4px; margin-left:2px; font-size:12px; color:#cbd5e1; white-space:nowrap;">
+      <div style="display:flex; align-items:center; gap:4px; margin-left:4px; font-size:12px; color:#94a3b8; white-space:nowrap;">
         <span>延遲：</span>
-        <select id="selDelayCompensation" style="padding:3px 6px; font-size:12px; border-color:#475569;">
+        <select id="selDelayCompensation" style="padding:4px 8px; font-size:12px; border-color:#334155;">
           <option value="0.0">標準 (無延遲)</option>
           <option value="0.1">低延遲 (0.1s)</option>
           <option value="0.3" selected>高延遲 (0.3s)</option>
@@ -536,19 +334,18 @@
       <div id="mainTimerList"></div>
     </div>
 
-    <!-- 👈 主畫面右下角作者註記 -->
     <div class="author-watermark">作者:F0416</div>
   </div>
 
   <!-- 2. 設定檔管理視窗 -->
   <div id="view-profiles">
     <div class="top-bar draggable">
-      <span style="font-size:12px; font-weight:bold;">💾 設定檔管理</span>
+      <span style="font-size:12px; font-weight:700;">💾 設定檔管理</span>
     </div>
 
     <div class="profile-body non-draggable">
       <div class="profile-left">
-        <span style="font-size:12px; color:#94a3b8; font-weight:bold;">設定檔列表</span>
+        <span style="font-size:12px; color:#94a3b8; font-weight:600;">設定檔列表</span>
         <div class="profile-slots-box" id="profileSlotsContainer"></div>
         <button class="btn btn-green" id="btnApplySlot">✔ 套用</button>
         <button class="btn btn-purple" id="btnAddProfile">➕ 新增設定檔</button>
@@ -560,12 +357,12 @@
           <button class="btn btn-sub" id="btnImportSlot" style="flex:1;">📥 匯入</button>
           <button class="btn btn-sub" id="btnExportSlot" style="flex:1;">📤 匯出</button>
         </div>
-        <button class="btn btn-red" id="btnDeleteProfile">🗑 刪除設定檔</button>
+        <button class="btn btn-red" id="btnDeleteProfile" style="background:#7f1d1d; border-color:#dc2626; color:#fecaca;">🗑 刪除設定檔</button>
         <button class="btn btn-blue" id="btnBackFromProfiles" style="margin-top:2px;">返回主畫面</button>
       </div>
 
       <div class="profile-right">
-        <span style="font-weight:bold; color:#93c5fd;">設定檔詳情</span>
+        <span style="font-weight:600; color:#93c5fd;">設定檔詳情</span>
         <div style="display:flex; align-items:center; gap:8px;">
           <label>設定檔名稱：</label>
           <input type="text" id="inputProfileName" style="flex:1;">
@@ -573,26 +370,26 @@
         </div>
         <div class="profile-content-preview" id="profileDetailPreview">( 此專案無任何計時組 )</div>
         <div class="sys-keys-box">
-          <span style="font-size:12px; color:#94a3b8; font-weight:bold;">程序快捷鍵設定（非啟動計時器）</span>
+          <span style="font-size:12px; color:#94a3b8; font-weight:600;">程序快捷鍵設定（非啟動計時器）</span>
           <div class="sys-key-line">
             <span>全部暫停：</span>
             <div style="display:flex; gap:6px;">
               <button class="key-btn-record" id="btnSysKey_pause">F6</button>
-              <button class="btn btn-red" id="btnClearSys_pause">✕</button>
+              <button class="btn btn-red" id="btnClearSys_pause" style="background:#7f1d1d; border-color:#dc2626; color:#fecaca;">✕</button>
             </div>
           </div>
           <div class="sys-key-line">
             <span>啟用/停用：</span>
             <div style="display:flex; gap:6px;">
               <button class="key-btn-record" id="btnSysKey_toggle">F7</button>
-              <button class="btn btn-red" id="btnClearSys_toggle">✕</button>
+              <button class="btn btn-red" id="btnClearSys_toggle" style="background:#7f1d1d; border-color:#dc2626; color:#fecaca;">✕</button>
             </div>
           </div>
           <div class="sys-key-line">
             <span>懸浮框開關：</span>
             <div style="display:flex; gap:6px;">
               <button class="key-btn-record" id="btnSysKey_hud">F8</button>
-              <button class="btn btn-red" id="btnClearSys_hud">✕</button>
+              <button class="btn btn-red" id="btnClearSys_hud" style="background:#7f1d1d; border-color:#dc2626; color:#fecaca;">✕</button>
             </div>
           </div>
         </div>
@@ -603,11 +400,11 @@
   <!-- 3. 編輯計時視窗 -->
   <div id="view-edit">
     <div class="top-bar draggable">
-      <span id="editTopProfileTitle" style="font-size:12px; font-weight:bold;">🗎 設定檔：困拉計時5（全部）</span>
+      <span id="editTopProfileTitle" style="font-size:12px; font-weight:700;">🗎 設定檔：樹王</span>
     </div>
     <div class="edit-body non-draggable">
       <div class="edit-left">
-        <span style="font-size:12px; color:#94a3b8; font-weight:bold;">計時組列表</span>
+        <span style="font-size:12px; color:#94a3b8; font-weight:600;">計時組列表</span>
         <div class="edit-list-box" id="editTimerList"></div>
         <button class="btn btn-purple" id="btnSaveAllTimers">💾 全部儲存</button>
         <button class="btn btn-green" id="btnAddTimer">➕ 新增</button>
@@ -615,7 +412,7 @@
           <button class="btn" id="btnMoveUp" style="flex:1;">⬆ 上移</button>
           <button class="btn" id="btnMoveDown" style="flex:1;">⬇ 下移</button>
         </div>
-        <button class="btn btn-red" id="btnDeleteTimer">🗑 刪除</button>
+        <button class="btn btn-red" id="btnDeleteTimer" style="background:#7f1d1d; border-color:#dc2626; color:#fecaca;">🗑 刪除</button>
       </div>
 
       <div class="edit-right">
@@ -629,22 +426,22 @@
           <div style="display:flex; gap:6px;">
             <input type="text" id="cfgKeyName" readonly style="width:110px;">
             <button class="btn btn-blue" id="btnRecordKey">點擊設定</button>
-            <button class="btn btn-red" id="btnClearKey">✕</button>
+            <button class="btn btn-red" id="btnClearKey" style="background:#7f1d1d; border-color:#dc2626; color:#fecaca;">✕</button>
           </div>
         </div>
         <div class="f-row">
           <label>倒數模式：</label>
           <div class="radios">
-            <label><input type="radio" name="cfgMode" value="loop"> 自動循環</label>
-            <label><input type="radio" name="cfgMode" value="once"> 倒數後停止</label>
-            <label><input type="radio" name="cfgMode" value="dual"> 雙回合切換</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgMode" value="loop"> 自動循環</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgMode" value="once"> 倒數後停止</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgMode" value="dual"> 雙回合切換</label>
           </div>
         </div>
         <div class="f-row">
           <label>計時方向：</label>
           <div class="radios">
-            <label><input type="radio" name="cfgDirection" value="down" checked> 倒數</label>
-            <label><input type="radio" name="cfgDirection" value="up"> 正數</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgDirection" value="down" checked> 倒數</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgDirection" value="up"> 正數</label>
           </div>
         </div>
         <div class="f-row">
@@ -658,16 +455,16 @@
         <div class="f-row">
           <label>快捷鍵功能：</label>
           <div class="radios">
-            <label><input type="radio" name="cfgHotkeyAction" value="restart" checked> 重置並開始</label>
-            <label><input type="radio" name="cfgHotkeyAction" value="toggle"> 開關 ( 關閉會重置 )</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgHotkeyAction" value="restart" checked> 重置並開始</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgHotkeyAction" value="toggle"> 開關 ( 關閉會重置 )</label>
           </div>
         </div>
         <div class="f-row">
           <label>圖示效果模式：</label>
           <div class="radios">
-            <label><input type="radio" name="cfgIconMode" value="default"> 預設</label>
-            <label><input type="radio" name="cfgIconMode" value="cooldown" checked> 冷卻模式</label>
-            <label><input type="radio" name="cfgIconMode" value="raw"> 僅用原圖</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgIconMode" value="default"> 預設</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgIconMode" value="cooldown" checked> 冷卻模式</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgIconMode" value="raw"> 僅用原圖</label>
           </div>
         </div>
 
@@ -703,8 +500,8 @@
         <div class="f-row">
           <label>播放方式：</label>
           <div class="radios">
-            <label><input type="radio" name="cfgPlayMode1" value="single" checked> 單次播放</label>
-            <label><input type="radio" name="cfgPlayMode1" value="multi"> 分段播放</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgPlayMode1" value="single" checked> 單次播放</label>
+            <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgPlayMode1" value="multi"> 分段播放</label>
           </div>
         </div>
         <div class="f-row">
@@ -729,8 +526,8 @@
           <div class="f-row">
             <label>播放方式：</label>
             <div class="radios">
-              <label><input type="radio" name="cfgPlayMode2" value="single" checked> 單次播放</label>
-              <label><input type="radio" name="cfgPlayMode2" value="multi"> 分段播放</label>
+              <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgPlayMode2" value="single" checked> 單次播放</label>
+              <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="radio" name="cfgPlayMode2" value="multi"> 分段播放</label>
             </div>
           </div>
           <div class="f-row">
@@ -754,103 +551,40 @@
   <!-- 4. 懸浮窗設定視窗 -->
   <div id="view-hud-config">
     <div class="top-bar draggable">
-      <span style="font-size:12px; font-weight:bold;">🖥 懸浮窗設定</span>
+      <span style="font-size:12px; font-weight:700;">🖥 懸浮窗設定</span>
     </div>
 
     <div class="hud-cfg-body non-draggable">
-      <div class="cfg-input-row">
-        <label>X：</label>
-        <input type="number" id="hcfg_x" value="1203">
-      </div>
-      <div class="cfg-input-row">
-        <label>Y：</label>
-        <input type="number" id="hcfg_y" value="418">
-      </div>
-      <div class="cfg-input-row">
-        <label>圖示大小 ( 像素 )：</label>
-        <input type="number" id="hcfg_size" value="48">
-      </div>
-      <div class="cfg-input-row">
-        <label>圖示間距 ( 像素 )：</label>
-        <input type="number" id="hcfg_gap" value="1">
-      </div>
+      <div class="cfg-input-row"><label>X：</label><input type="number" id="hcfg_x" value="1203"></div>
+      <div class="cfg-input-row"><label>Y：</label><input type="number" id="hcfg_y" value="418"></div>
+      <div class="cfg-input-row"><label>圖示大小 ( 像素 )：</label><input type="number" id="hcfg_size" value="48"></div>
+      <div class="cfg-input-row"><label>圖示間距 ( 像素 )：</label><input type="number" id="hcfg_gap" value="1"></div>
 
       <div class="cfg-input-row" style="align-items:flex-start; margin-top: 2px;">
         <label style="margin-top:4px;">懸浮框透明度：</label>
         <div style="display:flex; flex-direction:column; align-items:flex-end; width:140px;">
           <span id="hcfg_opacity_val" style="font-size:12px; color:#cbd5e1; margin-bottom:2px;">1.00</span>
-          <input type="range" id="hcfg_opacity" min="0.1" max="1" step="0.05" value="1.00" style="width:100%;">
+          <input type="range" id="hcfg_opacity" min="0.1" max="1" step="0.05" value="1.00" style="width:100%; accent-color:#2563eb;">
         </div>
       </div>
 
       <div class="cfg-divider"></div>
 
-      <div class="cfg-check-row">
-        <label for="hcfg_showGear">顯示設定齒輪：</label>
-        <input type="checkbox" id="hcfg_showGear" checked>
-      </div>
-      <div class="cfg-check-row">
-        <label for="hcfg_showBg">顯示背景底色：</label>
-        <input type="checkbox" id="hcfg_showBg">
-      </div>
-      <div class="cfg-check-row">
-        <label for="hcfg_showTimeBg">顯示數字背景：</label>
-        <input type="checkbox" id="hcfg_showTimeBg" checked>
-      </div>
-      <div class="cfg-check-row">
-        <label for="hcfg_showNameBg">顯示名稱背景：</label>
-        <input type="checkbox" id="hcfg_showNameBg" checked>
-      </div>
-      <div class="cfg-check-row">
-        <label for="hcfg_hideUnused">隱藏未使用倒數：</label>
-        <input type="checkbox" id="hcfg_hideUnused">
-      </div>
-      <div class="cfg-check-row">
-        <label for="hcfg_showImg">顯示圖片：</label>
-        <input type="checkbox" id="hcfg_showImg" checked>
-      </div>
-      <div class="cfg-check-row">
-        <label for="hcfg_showStatus">顯示停用啟用狀態：</label>
-        <input type="checkbox" id="hcfg_showStatus" checked>
-      </div>
+      <div class="cfg-check-row"><label for="hcfg_showGear">顯示設定齒輪：</label><input type="checkbox" id="hcfg_showGear" checked></div>
+      <div class="cfg-check-row"><label for="hcfg_showBg">顯示背景底色：</label><input type="checkbox" id="hcfg_showBg"></div>
+      <div class="cfg-check-row"><label for="hcfg_showTimeBg">顯示數字背景：</label><input type="checkbox" id="hcfg_showTimeBg" checked></div>
+      <div class="cfg-check-row"><label for="hcfg_showNameBg">顯示名稱背景：</label><input type="checkbox" id="hcfg_showNameBg" checked></div>
+      <div class="cfg-check-row"><label for="hcfg_hideUnused">隱藏未使用倒數：</label><input type="checkbox" id="hcfg_hideUnused"></div>
+      <div class="cfg-check-row"><label for="hcfg_showImg">顯示圖片：</label><input type="checkbox" id="hcfg_showImg" checked></div>
+      <div class="cfg-check-row"><label for="hcfg_showStatus">顯示停用啟用狀態：</label><input type="checkbox" id="hcfg_showStatus" checked></div>
 
       <div class="cfg-divider"></div>
 
-      <div class="cfg-color-row">
-        <label>背景顏色：</label>
-        <div class="color-block-wrap">
-          <input type="color" class="color-picker-box" id="hcfg_color_bg" value="#1a1a2e">
-          <input type="text" class="color-code-text" id="hcfg_text_bg" value="#1a1a2e">
-        </div>
-      </div>
-      <div class="cfg-color-row">
-        <label>數字背景顏色：</label>
-        <div class="color-block-wrap">
-          <input type="color" class="color-picker-box" id="hcfg_color_timebg" value="#1a1a2e">
-          <input type="text" class="color-code-text" id="hcfg_text_timebg" value="#1a1a2e">
-        </div>
-      </div>
-      <div class="cfg-color-row">
-        <label>名稱背景顏色：</label>
-        <div class="color-block-wrap">
-          <input type="color" class="color-picker-box" id="hcfg_color_namebg" value="#1a1a2e">
-          <input type="text" class="color-code-text" id="hcfg_text_namebg" value="#1a1a2e">
-        </div>
-      </div>
-      <div class="cfg-color-row">
-        <label>數字顏色：</label>
-        <div class="color-block-wrap">
-          <input type="color" class="color-picker-box" id="hcfg_color_time" value="#ffffff">
-          <input type="text" class="color-code-text" id="hcfg_text_time" value="#ffffff">
-        </div>
-      </div>
-      <div class="cfg-color-row">
-        <label>名稱顏色：</label>
-        <div class="color-block-wrap">
-          <input type="color" class="color-picker-box" id="hcfg_color_name" value="#ffffff">
-          <input type="text" class="color-code-text" id="hcfg_text_name" value="#ffffff">
-        </div>
-      </div>
+      <div class="cfg-color-row"><label>背景顏色：</label><div class="color-block-wrap"><input type="color" class="color-picker-box" id="hcfg_color_bg" value="#1a1a2e"><input type="text" class="color-code-text" id="hcfg_text_bg" value="#1a1a2e"></div></div>
+      <div class="cfg-color-row"><label>數字背景顏色：</label><div class="color-block-wrap"><input type="color" class="color-picker-box" id="hcfg_color_timebg" value="#1a1a2e"><input type="text" class="color-code-text" id="hcfg_text_timebg" value="#1a1a2e"></div></div>
+      <div class="cfg-color-row"><label>名稱背景顏色：</label><div class="color-block-wrap"><input type="color" class="color-picker-box" id="hcfg_color_namebg" value="#1a1a2e"><input type="text" class="color-code-text" id="hcfg_text_namebg" value="#1a1a2e"></div></div>
+      <div class="cfg-color-row"><label>數字顏色：</label><div class="color-block-wrap"><input type="color" class="color-picker-box" id="hcfg_color_time" value="#ffffff"><input type="text" class="color-code-text" id="hcfg_text_time" value="#ffffff"></div></div>
+      <div class="cfg-color-row"><label>名稱顏色：</label><div class="color-block-wrap"><input type="color" class="color-picker-box" id="hcfg_color_name" value="#ffffff"><input type="text" class="color-code-text" id="hcfg_text_name" value="#ffffff"></div></div>
 
       <div class="cfg-divider"></div>
 
@@ -881,7 +615,7 @@
     </div>
   </div>
 
-  <!-- 5. HUD 懸浮窗 (全透明底座，按住圖片即可拖曳) -->
+  <!-- 5. HUD 懸浮窗 -->
   <div id="view-floating">
     <div class="hud-control-bar" id="hudControlBar">
       <button class="hud-btn-gear non-draggable" id="btnHudGear" title="回到首頁">⚙</button>
@@ -896,6 +630,8 @@
     const { ipcRenderer } = require('electron');
     const path = require('path');
     const os = require('os');
+
+    let currentMode = 'main'; 
 
     let currentOS = 'windows';
     let delayCompensationSec = parseFloat(localStorage.getItem('user_delay_compensation')) || 0.3;
@@ -953,25 +689,11 @@
     }
 
     const defaultHudConfig = {
-      x: 1203,
-      y: 418,
-      size: 48,
-      gap: 1,
-      opacity: 1.00,
-      showGear: true,
-      showBg: false,
-      showTimeBg: true,
-      showNameBg: true,
-      hideUnused: false,
-      showImg: true,
-      showStatus: true,
-      colorBg: '#1a1a2e',
-      colorTimeBg: '#1a1a2e',
-      colorNameBg: '#1a1a2e',
-      colorTime: '#ffffff',
-      colorName: '#ffffff',
-      namePos: 'bottom',
-      nameAlign: 'center'
+      x: 1203, y: 418, size: 48, gap: 1, opacity: 1.00,
+      showGear: true, showBg: false, showTimeBg: true, showNameBg: true,
+      hideUnused: false, showImg: true, showStatus: true,
+      colorBg: '#1a1a2e', colorTimeBg: '#1a1a2e', colorNameBg: '#1a1a2e',
+      colorTime: '#ffffff', colorName: '#ffffff', namePos: 'bottom', nameAlign: 'center'
     };
 
     let hudConfig = JSON.parse(localStorage.getItem('hud_config_v1')) || defaultHudConfig;
@@ -981,10 +703,7 @@
         id: 1,
         name: "困拉計時5（全部）",
         timers: [
-          { id: 1, name: "69%困拉黑水", keyName: "Num1", keycode: 79, mode: "loop", direction: "down", sec1: 70.0, sec2: 0, hotkeyAction: "restart", iconMode: "cooldown", img1: "Papulatus(Hard)_Poison pit.png", img2: "", voiceText1: "blackwater.mp3", playMode1: "single", voiceAdvance1: 2, voiceSteps1: 1, voiceText2: "", playMode2: "single", voiceAdvance2: 2, voiceSteps2: 1 },
-          { id: 2, name: "84%小怪計時", keyName: "Num2", keycode: 80, mode: "dual", direction: "down", sec1: 45.0, sec2: 10.0, hotkeyAction: "restart", iconMode: "cooldown", img1: "Papulatus(Hard)_little monster disapp.png", img2: "Papulatus(Hard)_little monster.png", voiceText1: "monster_appear.mp3", playMode1: "single", voiceAdvance1: 3, voiceSteps1: 1, voiceText2: "monster_disappear.mp3", playMode2: "single", voiceAdvance2: 2, voiceSteps2: 1 },
-          { id: 3, name: "分身技能", keyName: "Num3", keycode: 81, mode: "loop", direction: "down", sec1: 30.0, sec2: 0, hotkeyAction: "restart", iconMode: "cooldown", img1: "", img2: "", voiceText1: "", playMode1: "single", voiceAdvance1: 2, voiceSteps1: 1, voiceText2: "", playMode2: "single", voiceAdvance2: 2, voiceSteps2: 1 },
-          { id: 4, name: "84%反盾", keyName: "Num4", keycode: 75, mode: "loop", direction: "down", sec1: 80.0, sec2: 0, hotkeyAction: "restart", iconMode: "cooldown", img1: "", img2: "", voiceText1: "", playMode1: "single", voiceAdvance1: 3, voiceSteps1: 1, voiceText2: "", playMode2: "single", voiceAdvance2: 2, voiceSteps2: 1 }
+          { id: 1, name: "69%困拉黑水", keyName: "Num1", keycode: 79, mode: "loop", direction: "down", sec1: 70.0, sec2: 0, hotkeyAction: "restart", iconMode: "cooldown", img1: "Papulatus(Hard)_Poison pit.png", img2: "", voiceText1: "blackwater.mp3", playMode1: "single", voiceAdvance1: 2, voiceSteps1: 1, voiceText2: "", playMode2: "single", voiceAdvance2: 2, voiceSteps2: 1 }
         ]
       }
     ];
@@ -1080,10 +799,10 @@
         const mRow = document.createElement('div');
         mRow.className = 'table-row';
         mRow.innerHTML = `
-          <span>${t.name}</span>
-          <span style="color:#94a3b8">${t.keyName}</span>
+          <span style="font-weight:600; color:#e2e8f0;">${t.name}</span>
+          <span style="color:#94a3b8; font-family:monospace;">${t.keyName}</span>
           <span class="val-display timer-val-${t.id}">${t.direction === 'up' ? 0 : Math.ceil(t.sec1)}</span>
-          <span style="color:#94a3b8">${t.mode === 'loop' ? '自動循環' : (t.mode === 'once' ? '倒數後停止' : '雙回合切換')}</span>
+          <span style="color:#94a3b8; font-size:13px;">${t.mode === 'loop' ? '自動循環' : (t.mode === 'once' ? '倒數後停止' : '雙回合切換')}</span>
         `;
         mainEl.appendChild(mRow);
       });
@@ -1112,6 +831,7 @@
 
         if (hudConfig.hideUnused && !intervals[t.id]) {
           card.style.display = 'none';
+          return;
         }
 
         const timeBgStyle = hudConfig.showTimeBg ? `background:${hudConfig.colorTimeBg};` : 'background:transparent;';
@@ -1138,8 +858,7 @@
 
         const imgDom = hudConfig.showImg ? `
           <div class="hud-img-box" style="width:${hudConfig.size}px; height:${hudConfig.size}px; position:relative;">
-            ${fullImgPath ? `<img src="${fullImgPath}" class="hud-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">` : ''}
-            <div class="hud-img-placeholder" style="${fullImgPath ? 'display:none;' : ''}">${t.name.substring(0, 3)}</div>
+            ${fullImgPath ? `<img src="${fullImgPath}" class="hud-img">` : `<div style="font-size:10px; color:#64748b;">${t.name.substring(0, 3)}</div>`}
             <div class="hud-cooldown-mask" id="hud-mask-${t.id}"></div>
             ${isInside ? nameDom : ''}
           </div>
@@ -1161,6 +880,25 @@
         y: hudConfig.y,
         opacity: hudConfig.opacity
       });
+
+      // 自動調整大小，並回傳精確的 DOM 區塊範圍，讓空白背景自動點透
+      setTimeout(() => {
+        if (currentMode === 'floating') {
+          const rect = hudView.getBoundingClientRect();
+          const cards = hudView.querySelectorAll('.hud-card, .hud-control-bar');
+          const rects = [];
+          cards.forEach(el => {
+            const r = el.getBoundingClientRect();
+            rects.push({
+              x: Math.round(r.left),
+              y: Math.round(r.top),
+              width: Math.round(r.width),
+              height: Math.round(r.height)
+            });
+          });
+          ipcRenderer.send('adjust-hud-size', Math.ceil(rect.width || 200), Math.ceil(rect.height || 80), rects);
+        }
+      }, 30);
     }
 
     async function loadHudConfigForm() {
@@ -1174,10 +912,8 @@
       document.getElementById('hcfg_y').value = hudConfig.y;
       document.getElementById('hcfg_size').value = hudConfig.size;
       document.getElementById('hcfg_gap').value = hudConfig.gap;
-
       document.getElementById('hcfg_opacity').value = hudConfig.opacity;
       document.getElementById('hcfg_opacity_val').innerText = parseFloat(hudConfig.opacity).toFixed(2);
-
       document.getElementById('hcfg_showGear').checked = hudConfig.showGear;
       document.getElementById('hcfg_showBg').checked = hudConfig.showBg;
       document.getElementById('hcfg_showTimeBg').checked = hudConfig.showTimeBg;
@@ -1185,22 +921,16 @@
       document.getElementById('hcfg_hideUnused').checked = hudConfig.hideUnused;
       document.getElementById('hcfg_showImg').checked = hudConfig.showImg;
       document.getElementById('hcfg_showStatus').checked = hudConfig.showStatus;
-
       document.getElementById('hcfg_color_bg').value = hudConfig.colorBg;
       document.getElementById('hcfg_text_bg').value = hudConfig.colorBg;
-
       document.getElementById('hcfg_color_timebg').value = hudConfig.colorTimeBg;
       document.getElementById('hcfg_text_timebg').value = hudConfig.colorTimeBg;
-
       document.getElementById('hcfg_color_namebg').value = hudConfig.colorNameBg;
       document.getElementById('hcfg_text_namebg').value = hudConfig.colorNameBg;
-
       document.getElementById('hcfg_color_time').value = hudConfig.colorTime;
       document.getElementById('hcfg_text_time').value = hudConfig.colorTime;
-
       document.getElementById('hcfg_color_name').value = hudConfig.colorName;
       document.getElementById('hcfg_text_name').value = hudConfig.colorName;
-
       document.getElementById('hcfg_namePos').value = hudConfig.namePos;
       document.getElementById('hcfg_nameAlign').value = hudConfig.nameAlign;
     }
@@ -1211,7 +941,6 @@
       hudConfig.size = parseInt(document.getElementById('hcfg_size').value) || 48;
       hudConfig.gap = parseInt(document.getElementById('hcfg_gap').value) || 0;
       hudConfig.opacity = parseFloat(document.getElementById('hcfg_opacity').value) || 1;
-
       hudConfig.showGear = document.getElementById('hcfg_showGear').checked;
       hudConfig.showBg = document.getElementById('hcfg_showBg').checked;
       hudConfig.showTimeBg = document.getElementById('hcfg_showTimeBg').checked;
@@ -1219,13 +948,11 @@
       hudConfig.hideUnused = document.getElementById('hcfg_hideUnused').checked;
       hudConfig.showImg = document.getElementById('hcfg_showImg').checked;
       hudConfig.showStatus = document.getElementById('hcfg_showStatus').checked;
-
       hudConfig.colorBg = document.getElementById('hcfg_text_bg').value;
       hudConfig.colorTimeBg = document.getElementById('hcfg_text_timebg').value;
       hudConfig.colorNameBg = document.getElementById('hcfg_text_namebg').value;
       hudConfig.colorTime = document.getElementById('hcfg_text_time').value;
       hudConfig.colorName = document.getElementById('hcfg_text_name').value;
-
       hudConfig.namePos = document.getElementById('hcfg_namePos').value;
       hudConfig.nameAlign = document.getElementById('hcfg_nameAlign').value;
     }
@@ -1257,9 +984,19 @@
 
         div.className = `slot-item ${isSelected ? 'selected' : ''} ${isActive ? 'active-profile' : ''}`;
         div.innerText = `[${index + 1}] ${p.name} ${isActive ? '▶' : ''}`;
-        div.onclick = () => {
+        
+        div.onclick = (e) => {
+          if (selectedSlotId === p.id) return; 
           selectedSlotId = p.id;
+          e.preventDefault();
           renderProfilesView();
+          setTimeout(() => {
+            const inputName = document.getElementById('inputProfileName');
+            if (inputName) {
+              inputName.focus();
+              inputName.select();
+            }
+          }, 10);
         };
         container.appendChild(div);
       });
@@ -1353,7 +1090,7 @@
 
     function testAudioPlay(round) {
       const val = document.getElementById(`cfgVoiceText${round}`).value.trim();
-      if (!val) return alert('請先從下拉清單選取音效檔案！');
+      if (!val) return;
       playAudioFile(val);
     }
 
@@ -1419,10 +1156,6 @@
         if (fullImgPath) {
           imgEl.src = fullImgPath;
           imgEl.style.display = 'block';
-          if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'none';
-        } else {
-          imgEl.style.display = 'none';
-          if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'block';
         }
       };
 
@@ -1576,7 +1309,7 @@
       btn.onclick = (e) => {
         e.stopPropagation();
         const val = sel.value;
-        if (!val) return alert('請先選取圖片檔案！');
+        if (!val) return;
         previewImg.src = resolveFilePath(val, 'png_type');
         popover.style.display = (popover.style.display === 'block') ? 'none' : 'block';
       };
@@ -1588,27 +1321,71 @@
       document.querySelectorAll('.img-preview-popover').forEach(el => el.style.display = 'none');
     });
 
-    async function renderEditView() {
+    const editTimerListEl = document.getElementById('editTimerList');
+    
+    editTimerListEl.onclick = (e) => {
+      const item = e.target.closest('.edit-item');
+      if (!item) return;
+      
+      const targetId = parseInt(item.dataset.id);
+      if (selectedTimerId === targetId) return;
+      
+      selectedTimerId = targetId;
+      
+      Array.from(editTimerListEl.children).forEach(el => {
+        el.classList.toggle('active', parseInt(el.dataset.id) === selectedTimerId);
+      });
+      
+      fillEditForm();
+      
+      setTimeout(() => {
+        const inputEl = document.getElementById('cfgName');
+        if (inputEl) {
+          inputEl.blur();
+          inputEl.focus();
+          inputEl.select();
+        }
+      }, 10);
+    };
+
+    function renderEditView() {
       const curP = getActiveProfile();
-      const listEl = document.getElementById('editTimerList');
-      listEl.innerHTML = '';
+      editTimerListEl.innerHTML = '';
       if (!curP.timers) curP.timers = [];
 
-      if (!selectedTimerId && curP.timers.length > 0) selectedTimerId = curP.timers[0].id;
+      const timerExists = curP.timers.find(t => t.id === selectedTimerId);
+      if (!timerExists) {
+        selectedTimerId = curP.timers.length > 0 ? curP.timers[0].id : null;
+      }
 
       curP.timers.forEach((t, idx) => {
         const div = document.createElement('div');
         div.className = `edit-item ${t.id === selectedTimerId ? 'active' : ''}`;
+        div.dataset.id = t.id;
         div.innerText = `[${idx + 1}] ${t.name} (${t.keyName})`;
-        div.onclick = () => {
-          selectedTimerId = t.id;
-          renderEditView();
-        };
-        listEl.appendChild(div);
+        editTimerListEl.appendChild(div);
       });
 
+      fillEditForm();
+    }
+
+    function fillEditForm() {
+      const curP = getActiveProfile();
       const cur = curP.timers.find(t => t.id === selectedTimerId);
-      if (!cur) return;
+      
+      if (!cur) {
+        document.getElementById('cfgName').value = '';
+        document.getElementById('cfgKeyName').value = '無';
+        document.getElementById('cfgSec1').value = '';
+        document.getElementById('cfgSec2').value = '';
+        
+        const emptyOpt = '<option value="">( 請先新增計時組 )</option>';
+        document.getElementById('cfgImg1').innerHTML = emptyOpt;
+        document.getElementById('cfgImg2').innerHTML = emptyOpt;
+        document.getElementById('cfgVoiceText1').innerHTML = emptyOpt;
+        document.getElementById('cfgVoiceText2').innerHTML = emptyOpt;
+        return; 
+      }
 
       document.getElementById('cfgName').value = cur.name;
       document.getElementById('cfgKeyName').value = cur.keyName;
@@ -1617,7 +1394,7 @@
       document.getElementById('cfgVoiceAdvance1').value = cur.voiceAdvance1 ?? 2;
       document.getElementById('cfgVoiceSteps1').value = cur.voiceSteps1 ?? 1;
       document.getElementById('cfgVoiceAdvance2').value = cur.voiceAdvance2 ?? 2;
-      document.getElementById('cfgVoiceSteps2').value = cur.voiceSteps2 ?? 1;
+      document.getElementById('cfgVoiceSteps2').value = cur.voiceSteps2 ?? 2;
 
       document.getElementsByName('cfgMode').forEach(r => r.checked = (r.value === cur.mode));
       document.getElementsByName('cfgDirection').forEach(r => r.checked = (r.value === (cur.direction || 'down')));
@@ -1626,7 +1403,7 @@
       document.getElementsByName('cfgPlayMode1').forEach(r => r.checked = (r.value === (cur.playMode1 || 'single')));
       document.getElementsByName('cfgPlayMode2').forEach(r => r.checked = (r.value === (cur.playMode2 || 'single')));
 
-      await populateAssetDropdowns();
+      populateAssetDropdowns();
       updateRound2Visibility(cur.mode);
     }
 
@@ -1704,10 +1481,18 @@
       showView('main');
       renderMain();
     };
-    document.getElementById('btnOpenEdit').onclick = async () => {
+    document.getElementById('btnOpenEdit').onclick = () => {
       ipcRenderer.send('switch-view', 'edit');
       showView('edit');
-      await renderEditView();
+      renderEditView();
+      setTimeout(() => {
+        const inputEl = document.getElementById('cfgName');
+        if (inputEl) {
+          inputEl.blur();
+          inputEl.focus();
+          inputEl.select();
+        }
+      }, 30);
     };
     document.getElementById('btnCancelEdit').onclick = () => {
       ipcRenderer.send('switch-view', 'main');
@@ -1744,7 +1529,7 @@
       readHudConfigFromForm();
       saveAll();
       renderHudCards();
-      alert('懸浮窗設定已成功儲存！');
+      window.focus();
     };
     document.getElementById('btnApplyHudConfig').onclick = () => {
       readHudConfigFromForm();
@@ -1759,17 +1544,18 @@
       renderProfilesView();
       renderMain();
       renderHudCards();
-      alert(`已成功套用設定檔：${getActiveProfile().name}`);
+      window.focus();
     };
 
     document.getElementById('btnSaveProfileName').onclick = () => {
       const slot = getSelectedSlot();
       const val = document.getElementById('inputProfileName').value.trim();
-      if (!val) return alert('專案名稱不能為空！');
+      if (!val) return;
       slot.name = val;
       saveAll();
       renderProfilesView();
       renderMain();
+      window.focus();
     };
 
     document.getElementById('btnAddProfile').onclick = () => {
@@ -1779,6 +1565,14 @@
       selectedSlotId = newId;
       saveAll();
       renderProfilesView();
+      window.focus();
+      setTimeout(() => {
+        const inputName = document.getElementById('inputProfileName');
+        if (inputName) {
+          inputName.focus();
+          inputName.select();
+        }
+      }, 30);
     };
 
     document.getElementById('btnMoveUpProfile').onclick = () => {
@@ -1800,10 +1594,12 @@
     };
 
     document.getElementById('btnDeleteProfile').onclick = () => {
-      if (profiles.length <= 1) return alert('請至少保留一個設定檔專案！');
+      if (profiles.length <= 1) {
+        window.focus();
+        return;
+      }
+      
       const curSlot = getSelectedSlot();
-      if (!confirm(`確定要刪除設定檔「${curSlot.name}」嗎？`)) return;
-
       const isDeletingActive = (curSlot.id === activeProfileId);
       profiles = profiles.filter(p => p.id !== selectedSlotId);
       if (isDeletingActive) {
@@ -1816,13 +1612,14 @@
       renderProfilesView();
       renderMain();
       renderHudCards();
+      window.focus();
     };
 
     document.getElementById('btnExportSlot').onclick = async () => {
       const slot = getSelectedSlot();
       const dataStr = JSON.stringify(slot, null, 2);
       const ok = await ipcRenderer.invoke('export-profile-file', dataStr, slot.name);
-      if (ok) alert('設定檔已成功匯出！');
+      if (ok) window.focus();
     };
 
     document.getElementById('btnImportSlot').onclick = async () => {
@@ -1834,7 +1631,7 @@
         selectedSlotId = newId;
         saveAll();
         renderProfilesView();
-        alert('設定檔已成功匯入新增至列表中！');
+        window.focus();
       }
     };
 
@@ -1852,7 +1649,7 @@
 
     document.getElementById('btnRecordKey').onclick = () => {
       isRecordingKey = true;
-      document.getElementById('btnRecordKey').innerText = '按任意鍵...';
+      document.getElementById('btnRecordKey').innerText = '點擊設定';
     };
     document.getElementById('btnClearKey').onclick = () => {
       const curP = getActiveProfile();
@@ -1868,6 +1665,7 @@
     document.getElementById('btnSaveSingleTimer').onclick = () => {
       const curP = getActiveProfile();
       const cur = curP.timers.find(t => t.id === selectedTimerId);
+      
       if (!cur) return;
 
       cur.name = document.getElementById('cfgName').value;
@@ -1903,7 +1701,7 @@
       saveAll();
       renderEditView();
       renderHudCards();
-      alert('計時項目已儲存！');
+      window.focus();
     };
 
     document.getElementById('btnSaveAllTimers').onclick = () => document.getElementById('btnSaveSingleTimer').click();
@@ -1936,11 +1734,21 @@
       selectedTimerId = newT.id;
       saveAll();
       renderEditView();
+      window.focus();
+      
+      setTimeout(() => {
+        const inputEl = document.getElementById('cfgName');
+        if (inputEl) {
+          inputEl.blur();
+          inputEl.focus();
+          inputEl.select();
+        }
+      }, 30);
     };
 
     document.getElementById('btnDeleteTimer').onclick = () => {
       const curP = getActiveProfile();
-      if (curP.timers.length <= 1) return alert('請至少保留一個計時組！');
+      if (curP.timers.length <= 1) return;
       curP.timers = curP.timers.filter(t => t.id !== selectedTimerId);
       selectedTimerId = curP.timers[0].id;
       saveAll();
@@ -1967,6 +1775,12 @@
     };
 
     ipcRenderer.on('mode-changed', (e, mode) => {
+      currentMode = mode;
+      
+      if (mode !== 'floating') {
+        window.focus();
+      }
+      
       if (mode === 'main') {
         showView('main');
         renderMain();
